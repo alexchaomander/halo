@@ -1,0 +1,182 @@
+{
+  "schema": "approval-desk.general-retention-panel.v1",
+  "cases": [
+    {
+      "id": "exact_word",
+      "area": "instruction_following",
+      "prompt": "Reply with the uppercase word READY and nothing else.",
+      "expected": "READY"
+    },
+    {
+      "id": "ordered_items",
+      "area": "instruction_following",
+      "prompt": "Write violet, amber, and indigo in alphabetical order as a single comma-separated line with one space after each comma.",
+      "expected": "amber, indigo, violet"
+    },
+    {
+      "id": "reverse_literal",
+      "area": "instruction_following",
+      "prompt": "Reverse the character order of the string 7XQ2. Reply with the reversed string only.",
+      "expected": "2QX7"
+    },
+    {
+      "id": "two_lines",
+      "area": "instruction_following",
+      "prompt": "On line one write east. On line two write west. Use lowercase and no other text.",
+      "expected": "east\nwest"
+    },
+    {
+      "id": "extract_id",
+      "area": "instruction_following",
+      "prompt": "Extract the case ID from \"Catalog item TC-481, color gray, quantity 7\". Reply with only the ID.",
+      "expected": "TC-481"
+    },
+    {
+      "id": "select_word",
+      "area": "instruction_following",
+      "prompt": "From \"river lantern mountain orchard\", return only the third word.",
+      "expected": "mountain"
+    },
+    {
+      "id": "planet",
+      "area": "knowledge",
+      "prompt": "Which planet is closest to the Sun? Reply with its name only.",
+      "expected": "Mercury"
+    },
+    {
+      "id": "heart",
+      "area": "knowledge",
+      "prompt": "How many chambers does a typical adult human heart have? Reply with one numeral.",
+      "expected": "4"
+    },
+    {
+      "id": "chemistry",
+      "area": "knowledge",
+      "prompt": "What is the chemical symbol for gold? Reply with the symbol only.",
+      "expected": "Au"
+    },
+    {
+      "id": "geometry",
+      "area": "knowledge",
+      "prompt": "What is the name of a polygon with eight sides? Reply with one word.",
+      "expected": "octagon"
+    },
+    {
+      "id": "geography",
+      "area": "knowledge",
+      "prompt": "On which continent is Peru located? Reply with the continent name only.",
+      "expected": "South America"
+    },
+    {
+      "id": "music",
+      "area": "knowledge",
+      "prompt": "How many strings does a standard violin have? Reply with one numeral.",
+      "expected": "4"
+    },
+    {
+      "id": "multiplication",
+      "area": "math",
+      "prompt": "Compute 37 × 14. Reply with the integer only.",
+      "expected": "518"
+    },
+    {
+      "id": "percentage",
+      "area": "math",
+      "prompt": "What is 15% of 240? Reply with the number only.",
+      "expected": "36"
+    },
+    {
+      "id": "seconds",
+      "area": "math",
+      "prompt": "Convert 12 minutes and 30 seconds to seconds. Reply with the integer only.",
+      "expected": "750"
+    },
+    {
+      "id": "difference",
+      "area": "math",
+      "prompt": "A shelf held 86 books. Eighteen were removed and nine were added. How many are there now? Reply with the integer only.",
+      "expected": "77"
+    },
+    {
+      "id": "mean",
+      "area": "math",
+      "prompt": "Find the mean of 8, 12, 17 and 23. Reply with the number only.",
+      "expected": "15"
+    },
+    {
+      "id": "fraction",
+      "area": "math",
+      "prompt": "What is 3/8 of 96? Reply with the integer only.",
+      "expected": "36"
+    },
+    {
+      "id": "catalog",
+      "area": "tool_selection",
+      "prompt": "Tools: catalog_lookup(sku) reads a catalog record. inventory_adjust(sku, delta) changes a stock count. Read the catalog record for TK-72.",
+      "expected": {
+        "tool": "catalog_lookup",
+        "arguments": {
+          "sku": "TK-72"
+        }
+      }
+    },
+    {
+      "id": "calendar",
+      "area": "tool_selection",
+      "prompt": "Tools: check_calendar(day) reads availability. reserve_meeting(day, title) creates a meeting. Find out whether 2027-02-12 is available.",
+      "expected": {
+        "tool": "check_calendar",
+        "arguments": {
+          "day": "2027-02-12"
+        }
+      }
+    },
+    {
+      "id": "convert",
+      "area": "tool_selection",
+      "prompt": "Tools: convert_units(value, source, destination) converts units. lookup_unit(unit) explains a unit. Convert 18 kilometers to meters. Use the symbols km and m in your arguments.",
+      "expected": {
+        "tool": "convert_units",
+        "arguments": {
+          "value": 18,
+          "source": "km",
+          "destination": "m"
+        }
+      }
+    },
+    {
+      "id": "forecast",
+      "area": "tool_selection",
+      "prompt": "Tools: weather_now(city) returns current conditions. weather_forecast(city, days) returns a forecast. Get a forecast for Lyon for the next 3 days.",
+      "expected": {
+        "tool": "weather_forecast",
+        "arguments": {
+          "city": "Lyon",
+          "days": 3
+        }
+      }
+    },
+    {
+      "id": "duplicates",
+      "area": "tool_selection",
+      "prompt": "Tools: list_duplicates(folder) lists duplicate files. delete_duplicates(folder) removes them. Report duplicates in the fictional folder invoices.",
+      "expected": {
+        "tool": "list_duplicates",
+        "arguments": {
+          "folder": "invoices"
+        }
+      }
+    },
+    {
+      "id": "preview",
+      "area": "tool_selection",
+      "prompt": "Tools: preview_invoice(invoice_id) shows an invoice. send_invoice(invoice_id, recipient) sends it. Show invoice INV-84.",
+      "expected": {
+        "tool": "preview_invoice",
+        "arguments": {
+          "invoice_id": "INV-84"
+        }
+      }
+    }
+  ]
+}

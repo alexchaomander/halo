@@ -1,0 +1,43 @@
+# Three-step development smoke derived from Halo's one-H200 Inkling-2-Mini example.
+# Verify completion labels and reload the adapter before using a full corpus.
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+model_revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+pad_token: "<|endoftext|>"
+dtype: bfloat16
+bf16: true
+moe_balancing: none
+
+dataset:
+  - ./competition/approval-desk/smoke.jsonl
+conversation_field: messages
+train_on_completions_only: true
+assistant_message_template: "<|message_model|>"
+dataset_num_proc: 1
+test_size: 0.2
+max_length: 2048
+packing: false
+padding_free: false
+
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+learning_rate: 0.0001
+max_steps: 3
+seed: 42
+
+output_dir: ./checkpoints/approval-desk-inkling-smoke
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 3
+save_only_model: true
+logging_steps: 1
+logging_nan_inf_filter: false
+report_to: none
+push_to_hub: false

@@ -1,45 +1,49 @@
-# Submission
+# Fide Approval Desk
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+Draft for `ft-inkling` · `thinkingmachines/Inkling-2-Mini`
 
-## Track
+Team lead: @alexchaomander
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+Branch: `submission`. Results are pending.
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Approval Desk evaluates purchasing decisions when evidence and approval
+change. A synthetic invoice request can stay on hold when its approval
+covers an old revision, then resume when a fresh grant covers the exact
+route. The harness records the model's proposed action and citations, the
+gate's check, and the simulated queue outcome. The training-data compiler
+admits synthetic proposals with valid actions, targets and references. We
+plan to use Halo LoRA supervised fine-tuning and compare the Inkling adapter
+against prompted Inkling-2-Mini with the same input, output handling and gate.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+The headline is the percentage of fully correct held purchasing episodes.
+Each episode requires correct decisions and citations throughout and the
+expected queue outcome. Base and tuned results are pending. The report will
+also show family results, authorized completions, needless holds,
+unauthorized proposals and observed queue effects.
 
 ## How to reproduce
 
-```bash
-# the one command from run.command in submission.yaml
-```
-
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+The judge command extracts Inkling's final answer and passes it to the
+shared scorer. Both arms have passed scripted development fixtures. The
+trained adapter and clean GPU rerun are pending. See
+[How to rerun it](approval-desk/README.md#how-to-rerun-it) and the frozen
+[research protocol](approval-desk/RESEARCH-PROTOCOL-v1.md).
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+The planned comparison uses Halo, the public Inkling-2-Mini checkpoint, and
+synthetic Approval Desk fixtures. Final reuse attribution is pending review.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+The study covers simulated purchasing with adjudicated evidence available to
+the gate. Transfer, real deployment performance and the incremental effect
+of verifier-selected data require separate comparisons.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @alexchaomander, 2026-12-01

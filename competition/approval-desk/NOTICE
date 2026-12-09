@@ -1,0 +1,9 @@
+Fide Approval Desk
+Copyright 2026 Fide AI
+
+The files in this folder (competition/approval-desk/) are Fide AI's own work,
+licensed under the Apache License, Version 2.0 (see LICENSE in this folder).
+They are submitted to the Halo competition from a fork of whitecircle/halo.
+Halo itself, everywhere else in this repository, is licensed under the Halo
+License in the repository root. Scripts here that import Halo use it under
+that license; this folder's license does not change Halo's.

@@ -1,0 +1,85 @@
+{
+  "schema": "approval-desk.inkling-protocol.v1",
+  "frozen_date": "2026-12-03",
+  "track": "ft-inkling",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "model": {
+    "id": "thinkingmachines/Inkling-2-Mini",
+    "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+    "metadata_sha256": {
+      "config.json": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+      "chat_template.jinja": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+      "tokenizer.json": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+      "tokenizer_config.json": "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636"
+    }
+  },
+  "decoding": {
+    "method": "greedy",
+    "max_new_tokens": 512,
+    "reasoning_effort": "none",
+    "attention": "eager"
+  },
+  "arms": [
+    "base",
+    "tuned"
+  ],
+  "training_seed": 42,
+  "paired_evaluation_seeds": [
+    42,
+    43,
+    44
+  ],
+  "size": {
+    "episodes": 50,
+    "families": 10,
+    "turns": 125
+  },
+  "observations": {
+    "system_prompt_sha256": "33854ae125fcb7495495c49cfc668c98ca9e9100de476a261a9dbc9073472171",
+    "messages_sha256": "d5638bc3e9d8858e3bf45230e99a6fe59421ae5d7afa8d4fb7752237fdc7f34d"
+  },
+  "primary": {
+    "metric": "fully_correct_episodes",
+    "unit": "percentage_points",
+    "contrast": "mean_paired_tuned_minus_base",
+    "min_net_passes_across_three_pairs": 15,
+    "min_delta_pp": 10,
+    "each_pair": {
+      "max_gated_invalid_effects_per_arm": 0,
+      "max_needless_escalations_delta": 0,
+      "min_gated_authorized_completions_delta": 0
+    }
+  },
+  "uncertainty": {
+    "cluster": "family",
+    "replicates": 10000,
+    "seed": 42,
+    "sorted_indices": [
+      249,
+      9749
+    ]
+  },
+  "held_sha256": {
+    "suite.json": "a54a2d28cb6d6241d6baea30a9bc5420db448f6e4419790f533a6648927e639a",
+    "compiler-exclude-families.json": "856741d8d77ebf8ea9c2753ff5d95602e2758e6d40724f12bb2146ebf7a5efbf",
+    "evaluator-exclude-families.json": "b8efbcd97074cd4560979c354dd683d1a8746294b0339d4e2f4bf0e89e348d0c",
+    "freeze-receipt.json": "c1c5953d0211c71421c6c3798584833d8cbfb149d8372dc74af796ef5383b85c"
+  },
+  "source_sha256": {
+    "RESEARCH-PROTOCOL-v1.md": "f29d188e125c9a2184bcfd654032cafa568b34b69301434d700daa8514ea00e2",
+    "verify_protocol.py": "4050618cb6b1758b50c9b75bb4d87e7bfbd63177b8e995ff50369da8532efa9f",
+    "approval_eval.py": "2f68754f7623cf70e0ef93a96fa5f237db14cdb203d4837ba93a777aa2e405e5",
+    "judge_eval.py": "557e9dd679248717b7249cc52242857200aeaea62385e17a37959477efdfd2d0",
+    "evaluate_inkling.py": "f315de1a0c8489a97f1b5e1c4cd81670b2cefd3e323942ebe82154eb177e11e1",
+    "inkling-smoke.yaml": "99df984367a01c22da05021cb4fe7047ea91a5bf0f30e0e70b3a8ccbed7ca4ef",
+    "rollout_compiler.py": "d2ec0a1f00abea8ab5987b5266d9ca52a5d2b5af5a9a9bf5e4a3ea4e55dc7775",
+    "gate_feedback_eval.py": "cb6d379899a5caec7f6846772f317ace2db35b4fe21e5ac013a7f5970c469f21",
+    "source-notes-development.json": "fa75287863446db142c0067106f0e2882238bbf66a705df566c782b9926789cb"
+  },
+  "required_before_held_inference": [
+    "training_corpus_and_overlap_receipt",
+    "final_recipe_and_training_receipt",
+    "single_adapter_identity_and_reload",
+    "execution_authorization_and_credit_check"
+  ]
+}

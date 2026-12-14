@@ -1,45 +1,44 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-mistral
+- Model: mistralai/Ministral-3-8B-Instruct-2512-BF16
+- Category (optimization tracks): N/A
+- Reference row (optimization tracks): N/A
+- Best-use tracks: white-circle
+- Team lead: @alexchaomander
+- Branch of the public fork that holds the final code: codex/route-order
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We use White Circle rewards to train Ministral with Halo offline GRPO. We vary action letters at training time and suppress close reward contests. The base routed 487 of 628 requests correctly under every letter assignment (77.55%). The preselected adapter routed 515 (82.01%). Per-layout accuracy rose from 91.27% to 92.65%. White Circle evaluated 82,944 single-turn action proposals with two policies each. We used the 165,888 verdicts as offline GRPO rewards.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+All-six success went from 77.5478% to 82.0064%. One NVIDIA H200, BF16 SDPA, batch 16, prompts under 160 tokens. Each of 628 requests must be correct on all six letter assignments. Greedy T/R/C. Rank 24 combines training seeds 2101, 2102 and 2103. Evaluation seeds vary batch order only.
+
+With identical margin rewards, varying the training layout raised the all-six count from 457 to 515. The mean control scored 525 and random removal scored 523. All-layout failures rose from 4 for the base to 11 for the candidate. The original fixed-layout screen scored 408/432 versus 409/432. In an exploratory unanimity replay, reviews fell from 139 to 104 and automatic reference errors rose from 2 to 9. A five-vote base rule yielded 90 reviews and 6 errors. No human outcomes measured. See the per-fit points in submission.yaml and the complete prediction audit in route_order.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+PYTHONPATH=. python competition/route_order/rebind.py --recipe competition/route_order/recipe.json --data alexchaomander/halo-route-order-data --out $(mktemp -d)/result
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Allow 3 minutes on one H200. Append --all for controls.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+- Larson et al. (2019), CLINC150, CC BY 3.0, https://github.com/clinc/oos-eval/tree/828f8093932c8fe6ca7936c3d2e52903b1c523de
+- Ministral 3 8B Instruct BF16, https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16/tree/fb3313d27dd71163eb24636a1845883489b542f2
+- Halo OfflineGRPOTrainer, https://github.com/whitecircle/halo/tree/b9da225f323f6deb8153d9db6b7fc401abca8b73
+- White Circle grading API, https://whitecircle.com/
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+One White Circle check beat the proposed margin rule, 531 to 515. The margin rule also trailed averaging and random removal. Kitchen and profile supplied 32 net gains, leaving a net loss of four across the other ten directories. This is a small English routing test with no general regression evaluation.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @alexchaomander, 2026-12-01

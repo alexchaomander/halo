@@ -1,0 +1,30 @@
+{
+ "robust": {
+  "tied_all": 285,
+  "tied_lead": 0,
+  "unique_right": 1435,
+  "unique_wrong": 8,
+  "below_top": 8
+ },
+ "raw": {
+  "tied_all": 203,
+  "tied_lead": 274,
+  "unique_right": 1237,
+  "unique_wrong": 14,
+  "below_top": 17
+ },
+ "average": {
+  "tied_all": 8,
+  "tied_lead": 63,
+  "unique_right": 1613,
+  "unique_wrong": 44,
+  "below_top": 44
+ },
+ "random": {
+  "tied_all": 285,
+  "tied_lead": 40,
+  "unique_right": 1375,
+  "unique_wrong": 28,
+  "below_top": 28
+ }
+}

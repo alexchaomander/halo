@@ -1,0 +1,8 @@
+{
+ "max_ratio": 84.84848484848484,
+ "max_jaccard": 0.7857142857142857,
+ "distinct": 2448,
+ "dev_per_intent": 8,
+ "test_per_intent": 12,
+ "train_per_intent": 48
+}

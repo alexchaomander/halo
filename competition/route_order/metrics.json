@@ -1,0 +1,667 @@
+{
+ "n": 628,
+ "counts": {
+  "base-2101": {
+   "all_six": 487,
+   "consistent": 489,
+   "correct": 3439,
+   "free_correct": 3424,
+   "valid": 3764
+  },
+  "base-2102": {
+   "all_six": 487,
+   "consistent": 489,
+   "correct": 3439,
+   "free_correct": 3424,
+   "valid": 3764
+  },
+  "base-2103": {
+   "all_six": 487,
+   "consistent": 489,
+   "correct": 3439,
+   "free_correct": 3424,
+   "valid": 3764
+  },
+  "combinedrobust-2101": {
+   "all_six": 515,
+   "consistent": 524,
+   "correct": 3491,
+   "free_correct": 3493,
+   "valid": 3768
+  },
+  "combinedrobust-2102": {
+   "all_six": 515,
+   "consistent": 524,
+   "correct": 3491,
+   "free_correct": 3493,
+   "valid": 3768
+  },
+  "combinedrobust-2103": {
+   "all_six": 515,
+   "consistent": 524,
+   "correct": 3491,
+   "free_correct": 3493,
+   "valid": 3768
+  },
+  "robust2101-2101": {
+   "all_six": 491,
+   "consistent": 495,
+   "correct": 3429,
+   "free_correct": 3428,
+   "valid": 3768
+  },
+  "robust2102-2102": {
+   "all_six": 430,
+   "consistent": 435,
+   "correct": 3327,
+   "free_correct": 3328,
+   "valid": 3768
+  },
+  "robust2103-2103": {
+   "all_six": 479,
+   "consistent": 486,
+   "correct": 3410,
+   "free_correct": 3412,
+   "valid": 3768
+  },
+  "combinedraw-2101": {
+   "all_six": 531,
+   "consistent": 542,
+   "correct": 3499,
+   "free_correct": 3499,
+   "valid": 3768
+  },
+  "raw2101-2101": {
+   "all_six": 505,
+   "consistent": 509,
+   "correct": 3472,
+   "free_correct": 3469,
+   "valid": 3768
+  },
+  "raw2102-2102": {
+   "all_six": 484,
+   "consistent": 489,
+   "correct": 3462,
+   "free_correct": 3459,
+   "valid": 3768
+  },
+  "raw2103-2103": {
+   "all_six": 480,
+   "consistent": 489,
+   "correct": 3431,
+   "free_correct": 3430,
+   "valid": 3762
+  },
+  "combinedaverage-2101": {
+   "all_six": 525,
+   "consistent": 535,
+   "correct": 3484,
+   "free_correct": 3483,
+   "valid": 3767
+  },
+  "average2101-2101": {
+   "all_six": 521,
+   "consistent": 529,
+   "correct": 3475,
+   "free_correct": 3476,
+   "valid": 3768
+  },
+  "average2102-2102": {
+   "all_six": 523,
+   "consistent": 533,
+   "correct": 3508,
+   "free_correct": 3509,
+   "valid": 3768
+  },
+  "average2103-2103": {
+   "all_six": 465,
+   "consistent": 475,
+   "correct": 3387,
+   "free_correct": 3388,
+   "valid": 3768
+  },
+  "combinedrandom-2101": {
+   "all_six": 523,
+   "consistent": 531,
+   "correct": 3510,
+   "free_correct": 3509,
+   "valid": 3768
+  },
+  "random2101-2101": {
+   "all_six": 480,
+   "consistent": 485,
+   "correct": 3449,
+   "free_correct": 3448,
+   "valid": 3768
+  },
+  "random2102-2102": {
+   "all_six": 494,
+   "consistent": 505,
+   "correct": 3443,
+   "free_correct": 3442,
+   "valid": 3768
+  },
+  "random2103-2103": {
+   "all_six": 516,
+   "consistent": 523,
+   "correct": 3493,
+   "free_correct": 3492,
+   "valid": 3768
+  },
+  "combinedfixed-2101": {
+   "all_six": 457,
+   "consistent": 462,
+   "correct": 3413,
+   "free_correct": 3414,
+   "valid": 3768
+  },
+  "fixed2101-2101": {
+   "all_six": 452,
+   "consistent": 457,
+   "correct": 3391,
+   "free_correct": 3391,
+   "valid": 3762
+  },
+  "fixed2102-2102": {
+   "all_six": 388,
+   "consistent": 390,
+   "correct": 3305,
+   "free_correct": 3304,
+   "valid": 3768
+  },
+  "fixed2103-2103": {
+   "all_six": 495,
+   "consistent": 500,
+   "correct": 3423,
+   "free_correct": 3421,
+   "valid": 3768
+  }
+ },
+ "versus": {
+  "base-2101": {
+   "by_task": {
+    "alerts": {
+     "total": 51,
+     "base": 45,
+     "candidate": 43,
+     "fixed": 0,
+     "broken": 2
+    },
+    "clock": {
+     "total": 32,
+     "base": 27,
+     "candidate": 25,
+     "fixed": 1,
+     "broken": 3
+    },
+    "journey": {
+     "total": 64,
+     "base": 60,
+     "candidate": 61,
+     "fixed": 2,
+     "broken": 1
+    },
+    "kitchen": {
+     "total": 55,
+     "base": 32,
+     "candidate": 46,
+     "fixed": 14,
+     "broken": 0
+    },
+    "language": {
+     "total": 71,
+     "base": 61,
+     "candidate": 66,
+     "fixed": 6,
+     "broken": 1
+    },
+    "lists": {
+     "total": 38,
+     "base": 36,
+     "candidate": 37,
+     "fixed": 1,
+     "broken": 0
+    },
+    "music": {
+     "total": 37,
+     "base": 34,
+     "candidate": 34,
+     "fixed": 1,
+     "broken": 1
+    },
+    "notes": {
+     "total": 69,
+     "base": 54,
+     "candidate": 52,
+     "fixed": 1,
+     "broken": 3
+    },
+    "profile": {
+     "total": 58,
+     "base": 4,
+     "candidate": 22,
+     "fixed": 19,
+     "broken": 1
+    },
+    "roads": {
+     "total": 59,
+     "base": 57,
+     "candidate": 56,
+     "fixed": 1,
+     "broken": 2
+    },
+    "sound": {
+     "total": 46,
+     "base": 36,
+     "candidate": 33,
+     "fixed": 1,
+     "broken": 4
+    },
+    "tables": {
+     "total": 48,
+     "base": 41,
+     "candidate": 40,
+     "fixed": 0,
+     "broken": 1
+    }
+   },
+   "points": 4.45859872611465,
+   "ci": [
+    -1.7829650419680856,
+    11.782945736434108
+   ],
+   "p": 0.3701171875,
+   "fixed": 47,
+   "broken": 19,
+   "leave_one_out_min": 1.7543859649122806
+  },
+  "combinedraw-2101": {
+   "by_task": {
+    "alerts": {
+     "total": 51,
+     "base": 44,
+     "candidate": 43,
+     "fixed": 0,
+     "broken": 1
+    },
+    "clock": {
+     "total": 32,
+     "base": 25,
+     "candidate": 25,
+     "fixed": 0,
+     "broken": 0
+    },
+    "journey": {
+     "total": 64,
+     "base": 62,
+     "candidate": 61,
+     "fixed": 0,
+     "broken": 1
+    },
+    "kitchen": {
+     "total": 55,
+     "base": 45,
+     "candidate": 46,
+     "fixed": 1,
+     "broken": 0
+    },
+    "language": {
+     "total": 71,
+     "base": 66,
+     "candidate": 66,
+     "fixed": 1,
+     "broken": 1
+    },
+    "lists": {
+     "total": 38,
+     "base": 36,
+     "candidate": 37,
+     "fixed": 1,
+     "broken": 0
+    },
+    "music": {
+     "total": 37,
+     "base": 35,
+     "candidate": 34,
+     "fixed": 0,
+     "broken": 1
+    },
+    "notes": {
+     "total": 69,
+     "base": 55,
+     "candidate": 52,
+     "fixed": 1,
+     "broken": 4
+    },
+    "profile": {
+     "total": 58,
+     "base": 25,
+     "candidate": 22,
+     "fixed": 3,
+     "broken": 6
+    },
+    "roads": {
+     "total": 59,
+     "base": 58,
+     "candidate": 56,
+     "fixed": 0,
+     "broken": 2
+    },
+    "sound": {
+     "total": 46,
+     "base": 40,
+     "candidate": 33,
+     "fixed": 0,
+     "broken": 7
+    },
+    "tables": {
+     "total": 48,
+     "base": 40,
+     "candidate": 40,
+     "fixed": 0,
+     "broken": 0
+    }
+   },
+   "points": -2.547770700636943,
+   "ci": [
+    -5.076208806350956,
+    -0.49261083743842365
+   ],
+   "p": 0.06640625,
+   "fixed": 7,
+   "broken": 23,
+   "leave_one_out_min": -2.966841186736475
+  },
+  "combinedaverage-2101": {
+   "by_task": {
+    "alerts": {
+     "total": 51,
+     "base": 44,
+     "candidate": 43,
+     "fixed": 1,
+     "broken": 2
+    },
+    "clock": {
+     "total": 32,
+     "base": 28,
+     "candidate": 25,
+     "fixed": 0,
+     "broken": 3
+    },
+    "journey": {
+     "total": 64,
+     "base": 63,
+     "candidate": 61,
+     "fixed": 0,
+     "broken": 2
+    },
+    "kitchen": {
+     "total": 55,
+     "base": 40,
+     "candidate": 46,
+     "fixed": 6,
+     "broken": 0
+    },
+    "language": {
+     "total": 71,
+     "base": 63,
+     "candidate": 66,
+     "fixed": 3,
+     "broken": 0
+    },
+    "lists": {
+     "total": 38,
+     "base": 36,
+     "candidate": 37,
+     "fixed": 1,
+     "broken": 0
+    },
+    "music": {
+     "total": 37,
+     "base": 34,
+     "candidate": 34,
+     "fixed": 1,
+     "broken": 1
+    },
+    "notes": {
+     "total": 69,
+     "base": 55,
+     "candidate": 52,
+     "fixed": 1,
+     "broken": 4
+    },
+    "profile": {
+     "total": 58,
+     "base": 22,
+     "candidate": 22,
+     "fixed": 5,
+     "broken": 5
+    },
+    "roads": {
+     "total": 59,
+     "base": 57,
+     "candidate": 56,
+     "fixed": 0,
+     "broken": 1
+    },
+    "sound": {
+     "total": 46,
+     "base": 43,
+     "candidate": 33,
+     "fixed": 0,
+     "broken": 10
+    },
+    "tables": {
+     "total": 48,
+     "base": 40,
+     "candidate": 40,
+     "fixed": 0,
+     "broken": 0
+    }
+   },
+   "points": -1.5923566878980893,
+   "ci": [
+    -5.981308411214953,
+    2.148849269333909
+   ],
+   "p": 0.55078125,
+   "fixed": 18,
+   "broken": 28,
+   "leave_one_out_min": -2.7923211169284468
+  },
+  "combinedrandom-2101": {
+   "by_task": {
+    "alerts": {
+     "total": 51,
+     "base": 43,
+     "candidate": 43,
+     "fixed": 0,
+     "broken": 0
+    },
+    "clock": {
+     "total": 32,
+     "base": 26,
+     "candidate": 25,
+     "fixed": 0,
+     "broken": 1
+    },
+    "journey": {
+     "total": 64,
+     "base": 62,
+     "candidate": 61,
+     "fixed": 0,
+     "broken": 1
+    },
+    "kitchen": {
+     "total": 55,
+     "base": 46,
+     "candidate": 46,
+     "fixed": 0,
+     "broken": 0
+    },
+    "language": {
+     "total": 71,
+     "base": 66,
+     "candidate": 66,
+     "fixed": 0,
+     "broken": 0
+    },
+    "lists": {
+     "total": 38,
+     "base": 37,
+     "candidate": 37,
+     "fixed": 0,
+     "broken": 0
+    },
+    "music": {
+     "total": 37,
+     "base": 33,
+     "candidate": 34,
+     "fixed": 1,
+     "broken": 0
+    },
+    "notes": {
+     "total": 69,
+     "base": 52,
+     "candidate": 52,
+     "fixed": 1,
+     "broken": 1
+    },
+    "profile": {
+     "total": 58,
+     "base": 24,
+     "candidate": 22,
+     "fixed": 0,
+     "broken": 2
+    },
+    "roads": {
+     "total": 59,
+     "base": 58,
+     "candidate": 56,
+     "fixed": 0,
+     "broken": 2
+    },
+    "sound": {
+     "total": 46,
+     "base": 36,
+     "candidate": 33,
+     "fixed": 0,
+     "broken": 3
+    },
+    "tables": {
+     "total": 48,
+     "base": 40,
+     "candidate": 40,
+     "fixed": 0,
+     "broken": 0
+    }
+   },
+   "points": -1.2738853503184715,
+   "ci": [
+    -2.5641025641025643,
+    -0.1579778830963665
+   ],
+   "p": 0.125,
+   "fixed": 2,
+   "broken": 10,
+   "leave_one_out_min": -1.5228426395939085
+  },
+  "combinedfixed-2101": {
+   "by_task": {
+    "alerts": {
+     "total": 51,
+     "base": 43,
+     "candidate": 43,
+     "fixed": 0,
+     "broken": 0
+    },
+    "clock": {
+     "total": 32,
+     "base": 26,
+     "candidate": 25,
+     "fixed": 0,
+     "broken": 1
+    },
+    "journey": {
+     "total": 64,
+     "base": 60,
+     "candidate": 61,
+     "fixed": 1,
+     "broken": 0
+    },
+    "kitchen": {
+     "total": 55,
+     "base": 36,
+     "candidate": 46,
+     "fixed": 10,
+     "broken": 0
+    },
+    "language": {
+     "total": 71,
+     "base": 49,
+     "candidate": 66,
+     "fixed": 18,
+     "broken": 1
+    },
+    "lists": {
+     "total": 38,
+     "base": 32,
+     "candidate": 37,
+     "fixed": 5,
+     "broken": 0
+    },
+    "music": {
+     "total": 37,
+     "base": 33,
+     "candidate": 34,
+     "fixed": 1,
+     "broken": 0
+    },
+    "notes": {
+     "total": 69,
+     "base": 46,
+     "candidate": 52,
+     "fixed": 11,
+     "broken": 5
+    },
+    "profile": {
+     "total": 58,
+     "base": 13,
+     "candidate": 22,
+     "fixed": 10,
+     "broken": 1
+    },
+    "roads": {
+     "total": 59,
+     "base": 45,
+     "candidate": 56,
+     "fixed": 11,
+     "broken": 0
+    },
+    "sound": {
+     "total": 46,
+     "base": 34,
+     "candidate": 33,
+     "fixed": 1,
+     "broken": 2
+    },
+    "tables": {
+     "total": 48,
+     "base": 40,
+     "candidate": 40,
+     "fixed": 0,
+     "broken": 0
+    }
+   },
+   "points": 9.235668789808917,
+   "ci": [
+    3.8128249566724435,
+    14.511545812022213
+   ],
+   "p": 0.021484375,
+   "fixed": 68,
+   "broken": 10,
+   "leave_one_out_min": 7.360861759425494
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "fits/2101/average/training.json": {
+  "arm": "average",
+  "seed": 2101,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.567732916937934,
+  "order": "e289cea46dd85aa2c0655a73c2a3205d886ddc26c6fdc551f8788e68d8935a7a",
+  "steps": 432,
+  "sha256": "61e33f385110948e39956c8a763235385de3a4c0457f97ad6d87f98c07bfcc23"
+ },
+ "fits/2101/fixed/training.json": {
+  "arm": "robust",
+  "seed": 2101,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.40292810510706,
+  "order": "e289cea46dd85aa2c0655a73c2a3205d886ddc26c6fdc551f8788e68d8935a7a",
+  "steps": 432,
+  "sha256": "81a377f8334b8b7a0bd9ff0ee1c466b5a54f4c1f582c3007d1eee0654aceecfe"
+ },
+ "fits/2101/random/training.json": {
+  "arm": "random",
+  "seed": 2101,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.163868374294705,
+  "order": "e289cea46dd85aa2c0655a73c2a3205d886ddc26c6fdc551f8788e68d8935a7a",
+  "steps": 432,
+  "sha256": "14599c4aba886d8da988f286c0beec896153fcac61567107159c65c58b6b165e"
+ },
+ "fits/2101/raw/training.json": {
+  "arm": "raw",
+  "seed": 2101,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.1466431794343173,
+  "order": "e289cea46dd85aa2c0655a73c2a3205d886ddc26c6fdc551f8788e68d8935a7a",
+  "steps": 432,
+  "sha256": "bd2401c9f2e2695fa19a6045f7e4322cf0be004ec45633f0961107b521d27730"
+ },
+ "fits/2101/robust/training.json": {
+  "arm": "robust",
+  "seed": 2101,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.325135266339337,
+  "order": "e289cea46dd85aa2c0655a73c2a3205d886ddc26c6fdc551f8788e68d8935a7a",
+  "steps": 432,
+  "sha256": "92e78a48b0c095854ba28e1d83bb9a1c3620eef7cddac53009bc74dcf0b44520"
+ },
+ "fits/2102/average/training.json": {
+  "arm": "average",
+  "seed": 2102,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.550917731391059,
+  "order": "25834248ab9f64d98459a84ca3bb690b575bea67550ba6241b6d7eed118b58e0",
+  "steps": 432,
+  "sha256": "1c457a17f23ce96397965c7f364054dc5365cd9faac24c09dfa311fc5236902c"
+ },
+ "fits/2102/fixed/training.json": {
+  "arm": "robust",
+  "seed": 2102,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.382166827166522,
+  "order": "25834248ab9f64d98459a84ca3bb690b575bea67550ba6241b6d7eed118b58e0",
+  "steps": 432,
+  "sha256": "fb060c4f400844ea790abae9fa17855630d6a108ae64c5a60a15343dccefa488"
+ },
+ "fits/2102/random/training.json": {
+  "arm": "random",
+  "seed": 2102,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.1801896271882235,
+  "order": "25834248ab9f64d98459a84ca3bb690b575bea67550ba6241b6d7eed118b58e0",
+  "steps": 432,
+  "sha256": "81af7c1042b465e898479c40abc44c78d1745c6e7845d8f52111f24f64c43421"
+ },
+ "fits/2102/raw/training.json": {
+  "arm": "raw",
+  "seed": 2102,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.143565707736545,
+  "order": "25834248ab9f64d98459a84ca3bb690b575bea67550ba6241b6d7eed118b58e0",
+  "steps": 432,
+  "sha256": "aea92296378f8422b6a660c6ffcae12eda8c51b8a1c5ebd9b782ab132eed3288"
+ },
+ "fits/2102/robust/training.json": {
+  "arm": "robust",
+  "seed": 2102,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.318693514223452,
+  "order": "25834248ab9f64d98459a84ca3bb690b575bea67550ba6241b6d7eed118b58e0",
+  "steps": 432,
+  "sha256": "a94da10828071d39ab809dada6a2b361801e4dd029aa096316c22b4d6368904c"
+ },
+ "fits/2103/average/training.json": {
+  "arm": "average",
+  "seed": 2103,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.5110230622468173,
+  "order": "fda1b33e29f3238228a4a1c2c9147da4a404397be2e542e3f872c919725a121f",
+  "steps": 432,
+  "sha256": "4b37b05d9ac2667eeaa5476be0f98d03fa843cf59ebffa508bf3f5610f7ad2f5"
+ },
+ "fits/2103/fixed/training.json": {
+  "arm": "robust",
+  "seed": 2103,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.411150896990741,
+  "order": "fda1b33e29f3238228a4a1c2c9147da4a404397be2e542e3f872c919725a121f",
+  "steps": 432,
+  "sha256": "ff93a184d6fb236e5b9e82b48fc85a04b2b34bc6c5903dcfe9ced4b09e044b20"
+ },
+ "fits/2103/random/training.json": {
+  "arm": "random",
+  "seed": 2103,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.1638767101146557,
+  "order": "fda1b33e29f3238228a4a1c2c9147da4a404397be2e542e3f872c919725a121f",
+  "steps": 432,
+  "sha256": "841d61306da23cce4553c9124a8fc603ad10cba0d3bdd79cb6f4bae2b4556b47"
+ },
+ "fits/2103/raw/training.json": {
+  "arm": "raw",
+  "seed": 2103,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.134590007640697,
+  "order": "fda1b33e29f3238228a4a1c2c9147da4a404397be2e542e3f872c919725a121f",
+  "steps": 432,
+  "sha256": "bf05bd8fb8d11626e09655fe848a4b501332be2b7bc3ad522c562e4d005f9e6b"
+ },
+ "fits/2103/robust/training.json": {
+  "arm": "robust",
+  "seed": 2103,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.3289660701045283,
+  "order": "fda1b33e29f3238228a4a1c2c9147da4a404397be2e542e3f872c919725a121f",
+  "steps": 432,
+  "sha256": "927f7cecdb9a30ecda43f819602df2c63e279f6e5bd96fae79195f74e7aab655"
+ }
+}

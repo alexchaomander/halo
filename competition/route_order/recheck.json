@@ -1,0 +1,12 @@
+{
+ "time_seconds": 163.35603785514832,
+ "fits_seconds": 105.64344358444214,
+ "same_weights": {
+  "fits/2102/robust/adapter_model.safetensors": true,
+  "fits/2103/robust/adapter_model.safetensors": true,
+  "fits/2101/robust/adapter_model.safetensors": true,
+  "merged/robust/adapter_model.safetensors": true
+ },
+ "matching_prediction_runs": 6,
+ "standalone_verified": true
+}

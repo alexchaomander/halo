@@ -1,0 +1,10 @@
+{
+ "lr": 0.001,
+ "epochs": 2,
+ "adapter_rank": 8,
+ "adapter_alpha": 16,
+ "arm": "robust",
+ "seed": 2101,
+ "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+ "revision": "fb3313d27dd71163eb24636a1845883489b542f2"
+}

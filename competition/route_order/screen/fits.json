@@ -1,0 +1,92 @@
+{
+ "fits/2101/average/training.json": {
+  "arm": "average",
+  "seed": 2101,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.6796080977828414,
+  "order": "e289cea46dd85aa2c0655a73c2a3205d886ddc26c6fdc551f8788e68d8935a7a",
+  "steps": 432,
+  "sha256": "3915ca1c14fbcf57f4b91a8b6fd792a8e008c97ca115d703d012e2391685e632"
+ },
+ "fits/2101/raw/training.json": {
+  "arm": "raw",
+  "seed": 2101,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.2100346883138022,
+  "order": "e289cea46dd85aa2c0655a73c2a3205d886ddc26c6fdc551f8788e68d8935a7a",
+  "steps": 432,
+  "sha256": "6f79045bb4dab94dd16a5b149e190d5f63eb658484b69ad6f10734566c1afb96"
+ },
+ "fits/2101/robust/training.json": {
+  "arm": "robust",
+  "seed": 2101,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.40292810510706,
+  "order": "e289cea46dd85aa2c0655a73c2a3205d886ddc26c6fdc551f8788e68d8935a7a",
+  "steps": 432,
+  "sha256": "81a377f8334b8b7a0bd9ff0ee1c466b5a54f4c1f582c3007d1eee0654aceecfe"
+ },
+ "fits/2102/average/training.json": {
+  "arm": "average",
+  "seed": 2102,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.6447361133716725,
+  "order": "25834248ab9f64d98459a84ca3bb690b575bea67550ba6241b6d7eed118b58e0",
+  "steps": 432,
+  "sha256": "251f7eb9773835b0f1f951a58415d7e4f9f06dffb787b5ea5e68d656569435d6"
+ },
+ "fits/2102/raw/training.json": {
+  "arm": "raw",
+  "seed": 2102,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.209670737937645,
+  "order": "25834248ab9f64d98459a84ca3bb690b575bea67550ba6241b6d7eed118b58e0",
+  "steps": 432,
+  "sha256": "3c3681f2a3ee19263883df7e9522b1f700b36cc5bbd1988de01e7aba52e4c999"
+ },
+ "fits/2102/robust/training.json": {
+  "arm": "robust",
+  "seed": 2102,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.382166827166522,
+  "order": "25834248ab9f64d98459a84ca3bb690b575bea67550ba6241b6d7eed118b58e0",
+  "steps": 432,
+  "sha256": "fb060c4f400844ea790abae9fa17855630d6a108ae64c5a60a15343dccefa488"
+ },
+ "fits/2103/average/training.json": {
+  "arm": "average",
+  "seed": 2103,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.6762989185474537,
+  "order": "fda1b33e29f3238228a4a1c2c9147da4a404397be2e542e3f872c919725a121f",
+  "steps": 432,
+  "sha256": "8bc98fcda9e18188e19c4d934afd49d612eddf58e6f3c4b2f5caaf52e257f5db"
+ },
+ "fits/2103/raw/training.json": {
+  "arm": "raw",
+  "seed": 2103,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.211915616635923,
+  "order": "fda1b33e29f3238228a4a1c2c9147da4a404397be2e542e3f872c919725a121f",
+  "steps": 432,
+  "sha256": "edc17edaae7e40927b66ce6d8eaa85277a9ab3e717b651aa776966035c836b10"
+ },
+ "fits/2103/robust/training.json": {
+  "arm": "robust",
+  "seed": 2103,
+  "lr": 0.001,
+  "epochs": 2,
+  "loss": -2.411150896990741,
+  "order": "fda1b33e29f3238228a4a1c2c9147da4a404397be2e542e3f872c919725a121f",
+  "steps": 432,
+  "sha256": "ff93a184d6fb236e5b9e82b48fc85a04b2b34bc6c5903dcfe9ced4b09e044b20"
+ }
+}

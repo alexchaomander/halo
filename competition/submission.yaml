@@ -28,13 +28,13 @@ track: "ft-inkling"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["nebius", "lovable", "firecrawl", "openrouter"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
 title: "Fide Approval Desk"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Evaluate whether a Halo-trained Inkling-2-Mini adapter improves evidence-grounded purchasing decisions and resumes authorized work under the same approval gate."
+description: "A 48-step Halo adapter raised correct purchasing episodes from 24% to 54% under a fixed approval gate. The study missed its preregistered success criteria because the adapter introduced unnecessary holds."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,83 @@ base_commit: "37fee13fca39a47b7ee4d3b357ec468f66b514ff"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python -B competition/approval-desk/submission_run.py train --execute"
+  command: |-
+    python -B -c '
+    import base64
+    import hashlib
+    import os
+    from pathlib import Path
+    import re
+    import subprocess
+    import sys
+    import tempfile
+
+    training_repo = "alexchaomander/approval-desk-halo-training"
+    training_revision = "fca279b25209a6e3b69ff5c01f4b61e170fa6564"
+    if not (
+        re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", training_repo)
+        and re.fullmatch(r"[0-9a-f]{40}", training_revision)
+    ):
+        raise SystemExit("Pin the release-approved public training dataset before running.")
+
+    checkout = Path.cwd().resolve()
+    trainer = checkout / "scripts/training/sft.py"
+    if hashlib.sha256(trainer.read_bytes()).hexdigest() != "22b192b0451d3c5f1e7ab726921b18398146df791138309a5cb014b233a57ec6":
+        raise SystemExit("The checkout does not contain the registered Halo trainer.")
+
+    # Base64 transports the frozen YAML bytes through the shell unchanged.
+    recipe = base64.b64decode(
+        "IyBBcHByb3ZhbCBEZXNrIGNhbmRpZGF0ZSAxLiBSdW4gZnJvbSBhIHByaXZhdGUgc3RhZ2luZyBkaXJlY3Rvcnkg"
+        "b24gb25lIEdQVS4KIyAxOTIgcm93cyAvIDQgZXhhbXBsZXMgcGVyIHVwZGF0ZSA9IDQ4IHVwZGF0ZXMuIFNhdmUg"
+        "b25seSB0aGUgZmluYWwgYWRhcHRlci4KbW9kZWxfbmFtZV9vcl9wYXRoOiB0aGlua2luZ21hY2hpbmVzL0lua2xp"
+        "bmctMi1NaW5pCm1vZGVsX3JldmlzaW9uOiBmY2Q0M2E0MjQxZWI3MWU5ZjU2ZjVmNGQ0YmIxMjU0MzhjYzYxM2Q5"
+        "CnBhZF90b2tlbjogIjx8ZW5kb2Z0ZXh0fD4iCmR0eXBlOiBiZmxvYXQxNgpiZjE2OiB0cnVlCm1vZV9iYWxhbmNp"
+        "bmc6IG5vbmUKCmRhdGFzZXQ6CiAgLSAuL3RyYWluaW5nLmpzb25sCmNvbnZlcnNhdGlvbl9maWVsZDogbWVzc2Fn"
+        "ZXMKdHJhaW5fb25fY29tcGxldGlvbnNfb25seTogdHJ1ZQphc3Npc3RhbnRfbWVzc2FnZV90ZW1wbGF0ZTogIjx8"
+        "bWVzc2FnZV9tb2RlbHw+IgpkYXRhc2V0X251bV9wcm9jOiAxCnRlc3Rfc2l6ZTogbnVsbApyZWFzb25pbmdfZWZm"
+        "b3J0X2ZpZWxkOiByZWFzb25pbmdfZWZmb3J0Cm1heF9sZW5ndGg6IDIwNDgKcGFja2luZzogZmFsc2UKcGFkZGlu"
+        "Z19mcmVlOiBmYWxzZQoKdXNlX3BlZnQ6IHRydWUKbG9yYV9yOiAxNgpsb3JhX2FscGhhOiAzMgpsb3JhX2Ryb3Bv"
+        "dXQ6IDAuMApsb3JhX3RhcmdldF9tb2R1bGVzOiAnLipsYW5ndWFnZV9tb2RlbFwubGF5ZXJzXC5cZCtcLnNlbGZf"
+        "YXR0blwuKHFfcHJvanxrX3Byb2p8dl9wcm9qfHJlbGF0aXZlX3Bvc2l0aW9uX2JpYXN8b19wcm9qKVwubGluZWFy"
+        "JwpncmFkaWVudF9jaGVja3BvaW50aW5nOiB0cnVlCmdyYWRpZW50X2NoZWNrcG9pbnRpbmdfa3dhcmdzOgogIHVz"
+        "ZV9yZWVudHJhbnQ6IHRydWUKcGVyX2RldmljZV90cmFpbl9iYXRjaF9zaXplOiAxCmdyYWRpZW50X2FjY3VtdWxh"
+        "dGlvbl9zdGVwczogNApsZWFybmluZ19yYXRlOiAwLjAwMDEKbHJfc2NoZWR1bGVyX3R5cGU6IGNvc2luZQp3YXJt"
+        "dXBfc3RlcHM6IDQKbWF4X3N0ZXBzOiA0OApzZWVkOiA0MgoKb3V0cHV0X2RpcjogLi9jaGVja3BvaW50cy9hcHBy"
+        "b3ZhbC1kZXNrLWlua2xpbmctc2Z0LXYxCmV2YWxfc3RyYXRlZ3k6ICJubyIKc2F2ZV9zdHJhdGVneTogc3RlcHMK"
+        "c2F2ZV9zdGVwczogNDgKc2F2ZV9vbmx5X21vZGVsOiB0cnVlCmxvZ2dpbmdfc3RlcHM6IDEKbG9nZ2luZ19uYW5f"
+        "aW5mX2ZpbHRlcjogZmFsc2UKcmVwb3J0X3RvOiBub25lCnB1c2hfdG9faHViOiBmYWxzZQo=",
+        validate=True,
+    )
+    if hashlib.sha256(recipe).hexdigest() != "e6c4b747f9dbd319c8378276b15890711a3b4f9337e701875e587e0a350faf77":
+        raise SystemExit("The embedded recipe differs from the registered fit.")
+
+    for key in ("HF_TOKEN", "HUGGING_FACE_HUB_TOKEN", "HF_TOKEN_PATH"):
+        os.environ.pop(key, None)
+    os.environ.update(HF_HUB_DISABLE_IMPLICIT_TOKEN="1", HF_HUB_DISABLE_TELEMETRY="1", WANDB_MODE="disabled")
+    from huggingface_hub import hf_hub_download
+
+    cached = Path(hf_hub_download(training_repo, "training.jsonl", repo_type="dataset",
+                                  revision=training_revision, token=False))
+    corpus = cached.read_bytes()
+    if hashlib.sha256(corpus).hexdigest() != "3f36e026250617bf70d2af7be9f1d05eb8f24b4acfc156436ec05a12e08efa72":
+        raise SystemExit("The public training corpus differs from the registered fit.")
+
+    scratch = Path(tempfile.mkdtemp(prefix="approval-desk-fit-", dir="/tmp"))
+    recipe_name = "inkling-sft-v1.yaml"
+    (scratch / recipe_name).write_bytes(recipe)
+    (scratch / "training.jsonl").write_bytes(corpus)
+    subprocess.run([sys.executable, "-u", "-B", str(trainer), recipe_name],
+                   cwd=scratch, env={**os.environ, "PYTHONPATH": str(checkout)}, check=True)
+    checkpoint = scratch / "checkpoints/approval-desk-inkling-sft-v1/checkpoint-48"
+    for name in ("adapter_config.json", "adapter_model.safetensors"):
+        if not (checkpoint / name).stat().st_size:
+            raise SystemExit("Empty checkpoint file " + name)
+    print(checkpoint)
+    '
   config: "competition/approval-desk/inkling-sft-v1.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "RTX 6000 PRO"  # Measured evaluation GPU. See notes for training.
+  minutes: 5     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -70,21 +142,25 @@ run:
 result:
   metric: "Fully correct purchasing episodes"
   unit: "percent"
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
+  baseline: 24      # headline number WITHOUT your change (base commit, or the base model)
+  value: 54         # the same WITH it
+  repeats: 3        # how many times you measured each side. At least 3.
+  seed: 42          # training seed; evaluation seeds are listed below
   conditions: >-
-    Planned paired comparison on held synthetic purchasing notes. Both arms
-    share the Inkling-2-Mini snapshot, current-register prompt, scoped notes,
-    response contract, decoding settings and deterministic approval gate. Score an episode
-    only when every decision and required citation are correct and the
-    simulated queue has the expected outcome.
+    Paired sequential evaluation on one RTX PRO 6000 at seeds 42, 43 and 44.
+    Each repeat uses the same 50 held synthetic purchasing episodes and one
+    adapter trained on H200. Both arms share the base model, scoped prompt,
+    greedy decoding with a 512-token cap, scorer and approval gate. An
+    episode counts only when all decisions and required citations are
+    correct and the simulated queue outcome matches the expected outcome.
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "evaluation seed 42", baseline: 24, value: 54}
+    - {label: "evaluation seed 43", baseline: 24, value: 54}
+    - {label: "evaluation seed 44", baseline: 24, value: 54}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -107,15 +183,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "alexchaomander/approval-desk-inkling-2-mini"  # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "competition/approval-desk/inkling-sft-v1.yaml"            # path of the Halo config you trained with
-  command: "python -B competition/approval-desk/submission_run.py train --execute"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: "competition/approval-desk/build_corpus.py"      # path of the code that generated it
+  recipe: "competition/approval-desk/inkling-sft-v1.yaml"
+  command: "python -u -B /workspace/scripts/training/sft.py inkling-sft-v1.yaml"
+  dataset: "https://huggingface.co/datasets/alexchaomander/approval-desk-halo-training/tree/fca279b25209a6e3b69ff5c01f4b61e170fa6564"
+  dataset_code: "competition/approval-desk/rebuild_registered_corpus.py"
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: "python -B competition/approval-desk/submission_run.py eval --execute --model thinkingmachines/Inkling-2-Mini --seed 42"
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: "python -B competition/approval-desk/submission_run.py eval --execute --hardware 'RTX PRO 6000' --model thinkingmachines/Inkling-2-Mini --seed 42"
+  eval_data: "https://huggingface.co/datasets/alexchaomander/approval-desk-halo-evaluation/tree/f2ff5ae12e1a735eb1b9ba57db2510a4a314cfe9"
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -125,8 +201,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Nebius Token Factory ran 3,777 synthetic requests for citation, decision and output budget studies. We used two private Lovable projects to prototype the article and simulator and to import and test the Review Desk. Fide finished the static article and purchasing game locally. Firecrawl Local processed 25 university pages with cloud disabled. We used 22 for seven gate contrasts. OpenRouter ran 336 ratings. Two reviewers rated 24 replies. Four more rated the same 24 and 48 fresh items to test whether they noticed changed evidence. See competition/approval-desk/MODERN-REVIEW.md, competition/approval-desk/REVIEWERS.md, competition/approval-desk/POLICY.md, competition/approval-desk/NEBIUS.md competition/approval-desk/SHOWCASE.html and competition/approval-desk/review.html."          # which partner platforms you used, and for what
+  url: "https://huggingface.co/spaces/alexchaomander/approval-desk-halo"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -155,22 +231,48 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/alexchaomander/approval-desk-halo"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["competition/approval-desk/measured-results.json", "competition/approval-desk/partner-results.json", "competition/approval-desk/partner-families.json", "competition/approval-desk/paired-log.json", "competition/approval-desk/exploratory-local.json", "competition/approval-desk/hosted-results.json", "competition/approval-desk/december-results.json", "competition/approval-desk/policy.json", "competition/approval-desk/reviewers.json", "competition/approval-desk/modern-review.json"]
 agents: [{name: "Codex", model: "GPT-6"}]
 notes: >-
-  Draft. Training, the held comparison and a clean reproduction are pending.
-  The eval command accepts replacements for --model and --seed. Public asset
-  pins go in competition/approval-desk/submission-assets.json. The evaluation
-  records model proposals, gate checks and simulated queue outcomes.
+  We used Codex for this project. We are withholding session logs because they include private account operations and unrelated work. We are not seeking an award based on coding-agent trajectories.
+  The tuned arm completed 14 of 20 authorized routes per
+  repeat versus 4 for the base. The gate prevented unauthorized effects in
+  both arms, including one invalid proposal per tuned repeat. Unreadable
+  turns fell from 55 to 0. The preregistered success criteria were missed
+  because needless holds rose from 0 to 6 on each repeat. The H200
+  prompt-prefill control passed 18 of 50 episodes and completed 19 of 20
+  authorized routes, with five invalid proposals blocked. The counting
+  rule passed 9 of 50 episodes. Halo 1.3.0 SFT used 192 synthetic examples.
+  A clean seed-42 replay matched both scored reports apart from elapsed
+  time, including all 250 reply hashes. The submission evaluator also
+  matched both seed-42 report fingerprints using a private cache mirror.
+  The base and tuned judge invocations took about 147 and 33 minutes,
+  respectively.
+  The manifest’s run.command launches the 48-step fit on one H200 (Hopper). The run.hardware field describes the measured evaluation on one RTX 6000 PRO (Blackwell). Use finetune.eval_command for scoring, with the evaluator’s device spelling RTX PRO 6000.
+  The public corpus, adapter and evaluation revisions were verified
+  with anonymous file downloads. A separate local development follow-up
+  used 240 Ollama generations for evidence mapping, document release
+  and reviewer calibration. The hosted follow-up reports 336 OpenAI
+  and 216 Nebius completions on development examples.
+  The December expansion used the same 216 development cases.
+  The additional comparison reports 648 local and 216 OpenAI replies.
+  We omitted two exploratory configurations pending publication review. We recalculated the comparisons using every response from each retained configuration. The registered Inkling study is unchanged.
+  Across nine configurations, verified replies rose from 1,168 to 1,334 out of 1,944. The rule fixed 166 citation failures without changing a decision. It also added a reference to seven incorrect requests for evidence. All seven still failed verification. The gate blocked the same 109 route proposals on holds before and after replay.
+  The first five configurations recovered 59 replies and the next four recovered 107.
+  No follow-up replies entered the Inkling experiment.
+  Budget about 5 minutes on one H200 for training, rounded up from the original 261.868-second trainer run. The estimate excludes evaluation and the separate adapter reload. The final launcher and anonymous downloads have no separate end-to-end measurement. Each paired repeat had 12/50 fully correct base episodes and 27/50 tuned, with 19 recoveries and 4 regressions. The held evaluation ran sequentially at batch size 1. The root training command uses the Hopper image. Evaluation uses Blackwell.
 limitations: >-
-  The planned result is scoped to a synthetic purchasing workflow. The gate
-  consumes adjudicated register fields. Transfer, production behavior and the
-  incremental value of verifier-selected data require separate evidence.
+  All tuned-only wins involved an unreadable base turn. Among the twelve
+  episodes with fully readable base replies in each repeat, the base
+  passed all twelve and the tuned model passed eight. The repeated
+  measurements reuse one adapter and the same synthetic cases. The gate
+  consumes adjudicated register fields. Transfer, production behavior and
+  the incremental value of verifier-selected data require separate evidence.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

@@ -1,6 +1,15 @@
 {
   "schema": "approval-desk.submission-assets.v1",
-  "training_data": null,
-  "evaluation_data": null,
-  "adapter": null
+  "training_data": {
+    "repo": "alexchaomander/approval-desk-halo-training",
+    "revision": "fca279b25209a6e3b69ff5c01f4b61e170fa6564"
+  },
+  "evaluation_data": {
+    "repo": "alexchaomander/approval-desk-halo-evaluation",
+    "revision": "f2ff5ae12e1a735eb1b9ba57db2510a4a314cfe9"
+  },
+  "adapter": {
+    "repo": "alexchaomander/approval-desk-inkling-2-mini",
+    "revision": "0a7b553c57f6fb6d38d0af28cf981352627d7a83"
+  }
 }

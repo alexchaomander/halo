@@ -22,6 +22,8 @@ ASSETS = SOURCE / "submission-assets.json"
 TRAINER = REPO_ROOT / "scripts/training/sft.py"
 IMAGE_TRAINER = Path("/workspace/scripts/training/sft.py")
 HALO_GPU_TYPES = ("H200", "B200", "B300")
+RTX_PRO_6000 = "RTX PRO 6000"
+BLACKWELL_EVAL_IMAGE = "public.ecr.aws/whitecircle/halo@sha256:828187917641e74394a435d907de31fb69a8d3d579dc8cf974fc009e16f4040c"
 DEV_SUITE = SOURCE / "source-notes-development.json"
 
 
@@ -78,13 +80,16 @@ def data_bytes(asset, name, sha):
 def gpu_type(expected):
     import torch  # noqa: PLC0415
 
-    if (
-        not torch.cuda.is_available()
-        or torch.cuda.device_count() != 1
-        or expected not in torch.cuda.get_device_name(0)
-    ):
+    if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
         raise ValueError(f"Expected exactly one visible {expected} GPU.")
-    return torch.cuda.get_device_name(0)
+    device = torch.cuda.get_device_name(0)
+    if expected not in device:
+        raise ValueError(f"Expected exactly one visible {expected} GPU.")
+    if expected == RTX_PRO_6000 and (
+        torch.cuda.get_device_capability(0)[0] != 12 or torch.cuda.mem_get_info()[0] < 80 * 2**30
+    ):
+        raise ValueError("RTX evaluation requires Blackwell and at least 80 GiB free GPU memory.")
+    return device
 
 
 def new_scratch(path):
@@ -167,6 +172,7 @@ def evaluate(args, lock, assets):
     started = time.monotonic()
     arm, model = model_identity(args.model, assets)
     held_pins = lock["held_sha256"]
+    registered_image = lock["image"] if args.hardware == "H200" else BLACKWELL_EVAL_IMAGE
     if not args.execute and not args.scripted_traces:
         emit_json(
             {
@@ -177,6 +183,8 @@ def evaluate(args, lock, assets):
                 "seed": args.seed,
                 "input_registered": assets["evaluation_data"] is not None,
                 "suite_sha256": held_pins["suite.json"],
+                "hardware": args.hardware,
+                "registered_image": registered_image,
             }
         )
         return
@@ -255,7 +263,7 @@ def evaluate(args, lock, assets):
                 "judge_seconds": round(finished - judge_started, 3),
                 "elapsed_seconds": round(finished - started, 3),
                 "report_sha256": report_pin,
-                "registered_image": lock["image"],
+                "registered_image": registered_image,
                 "protocol_sha256": LOCK_PIN,
             },
         )
@@ -268,7 +276,8 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("train", "eval"):
         cli = commands.add_parser(name)
-        cli.add_argument("--hardware", choices=HALO_GPU_TYPES, default="H200")
+        hardware_choices = HALO_GPU_TYPES if name == "train" else (*HALO_GPU_TYPES, RTX_PRO_6000)
+        cli.add_argument("--hardware", choices=hardware_choices, default="H200")
         cli.add_argument("--output-dir", type=Path)
         cli.add_argument("--execute", action="store_true")
         if name == "train":

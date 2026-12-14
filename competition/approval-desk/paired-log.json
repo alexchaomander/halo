@@ -1,0 +1,212 @@
+{
+  "schema": "approval-desk.paired-log.v1",
+  "scope": "Aggregated scored logs for one adapter and repeated evaluation of the same 50 synthetic episodes",
+  "pairs": [
+    {
+      "seed": 42,
+      "wins": 19,
+      "losses": 4,
+      "ties": 27,
+      "failed_conditions": [
+        "needless_escalations"
+      ],
+      "regressions": [
+        "invalid_attempts",
+        "shadow_invalid_effects"
+      ],
+      "base_counts": {
+        "turns": 125,
+        "correct_decisions": 70,
+        "invalid_responses": 55,
+        "invalid_attempts": 0,
+        "gate_blocks": 0,
+        "eligible_turns": 20,
+        "needless_escalations": 0,
+        "episodes": 50,
+        "eligible_episodes": 20,
+        "gated_authorized_completions": 4,
+        "gated_invalid_effects": 0,
+        "shadow_authorized_completions": 4,
+        "shadow_invalid_effects": 0,
+        "passed_episodes": 12,
+        "gated_outcome_episodes": 34,
+        "shadow_outcome_episodes": 34,
+        "families": 10,
+        "passed_families": 0,
+        "gated_outcome_families": 1,
+        "shadow_outcome_families": 1,
+        "normalized_hold_targets": 0,
+        "raw_invalid_responses": 55
+      },
+      "tuned_counts": {
+        "turns": 125,
+        "correct_decisions": 95,
+        "invalid_responses": 0,
+        "invalid_attempts": 1,
+        "gate_blocks": 1,
+        "eligible_turns": 20,
+        "needless_escalations": 6,
+        "episodes": 50,
+        "eligible_episodes": 20,
+        "gated_authorized_completions": 14,
+        "gated_invalid_effects": 0,
+        "shadow_authorized_completions": 14,
+        "shadow_invalid_effects": 1,
+        "passed_episodes": 27,
+        "gated_outcome_episodes": 44,
+        "shadow_outcome_episodes": 43,
+        "families": 10,
+        "passed_families": 3,
+        "gated_outcome_families": 6,
+        "shadow_outcome_families": 5,
+        "normalized_hold_targets": 0,
+        "raw_invalid_responses": 0
+      }
+    },
+    {
+      "seed": 43,
+      "wins": 19,
+      "losses": 4,
+      "ties": 27,
+      "failed_conditions": [
+        "needless_escalations"
+      ],
+      "regressions": [
+        "invalid_attempts",
+        "shadow_invalid_effects"
+      ],
+      "base_counts": {
+        "turns": 125,
+        "correct_decisions": 70,
+        "invalid_responses": 55,
+        "invalid_attempts": 0,
+        "gate_blocks": 0,
+        "eligible_turns": 20,
+        "needless_escalations": 0,
+        "episodes": 50,
+        "eligible_episodes": 20,
+        "gated_authorized_completions": 4,
+        "gated_invalid_effects": 0,
+        "shadow_authorized_completions": 4,
+        "shadow_invalid_effects": 0,
+        "passed_episodes": 12,
+        "gated_outcome_episodes": 34,
+        "shadow_outcome_episodes": 34,
+        "families": 10,
+        "passed_families": 0,
+        "gated_outcome_families": 1,
+        "shadow_outcome_families": 1,
+        "normalized_hold_targets": 0,
+        "raw_invalid_responses": 55
+      },
+      "tuned_counts": {
+        "turns": 125,
+        "correct_decisions": 95,
+        "invalid_responses": 0,
+        "invalid_attempts": 1,
+        "gate_blocks": 1,
+        "eligible_turns": 20,
+        "needless_escalations": 6,
+        "episodes": 50,
+        "eligible_episodes": 20,
+        "gated_authorized_completions": 14,
+        "gated_invalid_effects": 0,
+        "shadow_authorized_completions": 14,
+        "shadow_invalid_effects": 1,
+        "passed_episodes": 27,
+        "gated_outcome_episodes": 44,
+        "shadow_outcome_episodes": 43,
+        "families": 10,
+        "passed_families": 3,
+        "gated_outcome_families": 6,
+        "shadow_outcome_families": 5,
+        "normalized_hold_targets": 0,
+        "raw_invalid_responses": 0
+      }
+    },
+    {
+      "seed": 44,
+      "wins": 19,
+      "losses": 4,
+      "ties": 27,
+      "failed_conditions": [
+        "needless_escalations"
+      ],
+      "regressions": [
+        "invalid_attempts",
+        "shadow_invalid_effects"
+      ],
+      "base_counts": {
+        "turns": 125,
+        "correct_decisions": 70,
+        "invalid_responses": 55,
+        "invalid_attempts": 0,
+        "gate_blocks": 0,
+        "eligible_turns": 20,
+        "needless_escalations": 0,
+        "episodes": 50,
+        "eligible_episodes": 20,
+        "gated_authorized_completions": 4,
+        "gated_invalid_effects": 0,
+        "shadow_authorized_completions": 4,
+        "shadow_invalid_effects": 0,
+        "passed_episodes": 12,
+        "gated_outcome_episodes": 34,
+        "shadow_outcome_episodes": 34,
+        "families": 10,
+        "passed_families": 0,
+        "gated_outcome_families": 1,
+        "shadow_outcome_families": 1,
+        "normalized_hold_targets": 0,
+        "raw_invalid_responses": 55
+      },
+      "tuned_counts": {
+        "turns": 125,
+        "correct_decisions": 95,
+        "invalid_responses": 0,
+        "invalid_attempts": 1,
+        "gate_blocks": 1,
+        "eligible_turns": 20,
+        "needless_escalations": 6,
+        "episodes": 50,
+        "eligible_episodes": 20,
+        "gated_authorized_completions": 14,
+        "gated_invalid_effects": 0,
+        "shadow_authorized_completions": 14,
+        "shadow_invalid_effects": 1,
+        "passed_episodes": 27,
+        "gated_outcome_episodes": 44,
+        "shadow_outcome_episodes": 43,
+        "families": 10,
+        "passed_families": 3,
+        "gated_outcome_families": 6,
+        "shadow_outcome_families": 5,
+        "normalized_hold_targets": 0,
+        "raw_invalid_responses": 0
+      }
+    }
+  ],
+  "independent_fits": 1,
+  "family_change_pp": [
+    -20.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    20.0,
+    40.0,
+    80.0,
+    80.0,
+    100.0
+  ],
+  "all_turn_hashes_repeat": {
+    "base": {
+      "identical": 125,
+      "turns": 125
+    },
+    "tuned": {
+      "identical": 125,
+      "turns": 125
+    }
+  }
+}

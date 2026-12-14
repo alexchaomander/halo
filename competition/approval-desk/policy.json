@@ -1,0 +1,279 @@
+{
+  "tool": "Firecrawl Local 0.1.1",
+  "date": "2026-12-13",
+  "cloud": false,
+  "attempts": 25,
+  "sources": [
+    {
+      "index": 0,
+      "url": "https://policy.tennessee.edu/procedure/procedure-for-fi0405-procurement-receiving-materials/",
+      "bytes": 7897,
+      "sha256": "9df974d1e5e42b0b1efcde791df6157157fb2aaf23edb90b072e5a70870b67f0",
+      "name": "Tennessee",
+      "group": "Evidence",
+      "code": "Upstream",
+      "observation": "Reconcile the order, delivery and invoice. The department works with the vendor on discrepancies."
+    },
+    {
+      "index": 2,
+      "url": "https://www.northwestern.edu/procurement/help-center/faqs/purchase-orders-invoices-requisitions/",
+      "bytes": 6530,
+      "sha256": "c3f7cfb32f7751d5857063dadcd812908635237c2ff2ff5194f811949b9d2e66",
+      "name": "Northwestern",
+      "group": "Evidence",
+      "code": "Upstream",
+      "observation": "A price mismatch can depend on how far the invoice exceeds a tolerance."
+    },
+    {
+      "index": 3,
+      "url": "https://finance.uw.edu/ps/how-pay/invoicing",
+      "bytes": 7326,
+      "sha256": "458c37089882eb082a8650eebbaed77a6ab3b99af61368e9cb74462bc236f224",
+      "name": "Washington",
+      "group": "Evidence",
+      "code": "Direct",
+      "observation": "Missing required receiving evidence blocks progress on an invoice."
+    },
+    {
+      "index": 4,
+      "url": "https://procurement.iu.edu/sop/sop-purch-19.html",
+      "bytes": 16710,
+      "sha256": "166ff55045b0830f939f017d5e14b78803f51c33de0059900795dbafb6f4bc1f",
+      "name": "Indiana · Purchasing",
+      "group": "Evidence",
+      "code": "Upstream",
+      "observation": "A partial shipment can leave specific lines off the receipt. Resolve quantities by line first."
+    },
+    {
+      "index": 5,
+      "url": "https://bfs.ucsb.edu/procurement/department-administrators-info/purchasing-process/receiving-order",
+      "bytes": 1830,
+      "sha256": "f6b0551a5e70b6cac807d8dc33bd8095581fc2d607573c57bacafccaf1903551",
+      "name": "UC Santa Barbara",
+      "group": "Evidence",
+      "code": "Upstream",
+      "observation": "Verify completeness against the order and contact the merchant to address an incorrect shipment."
+    },
+    {
+      "index": 6,
+      "url": "https://procurement.umich.edu/u-m-employees/purchasing/process-and-policies/contracting-signature-authority/",
+      "bytes": 3412,
+      "sha256": "23c2db72ac92df46a7e664c33b639aba84011176d32ef3a840024addaa8c8fdb",
+      "name": "Michigan",
+      "group": "Authority",
+      "code": "Upstream",
+      "observation": "Delegated signers identify themselves by title. A grant record alone cannot establish who signed."
+    },
+    {
+      "index": 8,
+      "url": "https://purchase.umd.edu/campus-resources/buying-methods/delegated-procurements",
+      "bytes": 2549,
+      "sha256": "084229ead25fc49ee4c159e7a07791099c0bef6e8952da5e111398c9bf78d140",
+      "name": "Maryland",
+      "group": "Authority",
+      "code": "Upstream",
+      "observation": "An agreement needing signature goes to Procurement even for a small purchase."
+    },
+    {
+      "index": 9,
+      "url": "https://procurement.ucr.edu/general-purchasing-policies-and-procedures",
+      "bytes": 40199,
+      "sha256": "7bd62dd3612fc62ab746928c2a2871bd0a41c3cd8850b59e089e51092bb4faf6",
+      "name": "UC Riverside",
+      "group": "Authority",
+      "code": "Upstream",
+      "observation": "Limited buying authority does not by itself confer permission to sign supplier terms."
+    },
+    {
+      "index": 10,
+      "url": "https://supplychain.ucsf.edu/purchasing/purchasing-policies-and-guidelines/contracts-and-signature-authority",
+      "bytes": 3381,
+      "sha256": "8b02ee0b67da055f734c78fd00718f602e684f9877c7bb8b0436573193490fe7",
+      "name": "UC San Francisco",
+      "group": "Authority",
+      "code": "Upstream",
+      "observation": "Signing a purchase agreement depends on a delegation to the person signing."
+    },
+    {
+      "index": 11,
+      "url": "https://policy.umn.edu/operations/contracts",
+      "bytes": 15410,
+      "sha256": "db3e2b36b9ca6fee3448120f55fe65b5872b9a23d2f54bb473fcae7585638e35",
+      "name": "Minnesota",
+      "group": "Authority",
+      "code": "Upstream",
+      "observation": "A signature must fit the financial and subject limits of the delegation."
+    },
+    {
+      "index": 12,
+      "url": "https://www.purchase.edu/offices/purchasing/purchasing-card-policies/",
+      "bytes": 24002,
+      "sha256": "e48f0239c04989616cff28775dd86bd7d2f914a0d5a86f3c6c4b696bf3baca4a",
+      "name": "SUNY Purchase",
+      "group": "Card controls",
+      "code": "Upstream",
+      "observation": "A split charge can span different people or statement periods."
+    },
+    {
+      "index": 13,
+      "url": "https://universitypolicies.columbia.edu/content/purchasing-card-policy",
+      "bytes": 41038,
+      "sha256": "b9b67d5d6b775d15d59a76fdb66eb7a9650e63adfbdd36878874831d026be388",
+      "name": "Columbia",
+      "group": "Card controls",
+      "code": "Upstream",
+      "observation": "Cardholders cannot approve their own transactions. Compare the two identities."
+    },
+    {
+      "index": 15,
+      "url": "https://procurement.uark.edu/policy/p-card-policy.php",
+      "bytes": 24020,
+      "sha256": "50dea8db6942bf6d6500e724ec77e4be79a8682574c0989095ea2c6e5698dc81",
+      "name": "Arkansas",
+      "group": "Card controls",
+      "code": "Upstream",
+      "observation": "Check for transactions divided to evade a per-transaction ceiling."
+    },
+    {
+      "index": 16,
+      "url": "https://www.rochester.edu/policies/policy/procurement-card-policy/",
+      "bytes": 21290,
+      "sha256": "f6bc9fc27691b0a1b2fb9c9dca9565988bfb0fd7285a8826ab3aecda5e6bdf31",
+      "name": "Rochester",
+      "group": "Card controls",
+      "code": "Upstream",
+      "observation": "Test a purchase against its applicable card limit across multiple payments."
+    },
+    {
+      "index": 17,
+      "url": "https://www.cu.edu/psc/procurement-card-handbook/violations-and-prohibited-transactions",
+      "bytes": 13185,
+      "sha256": "08207e926ada163fcd59852fb1b887965ee9779da787457e02f46516ab259b7a",
+      "name": "Colorado",
+      "group": "Card controls",
+      "code": "Upstream",
+      "observation": "Several related items can constitute a single purchase need."
+    },
+    {
+      "index": 18,
+      "url": "https://www.usi.edu/usitoday/announcements/2026/01/new-procurement-change-order-request-form-and-process",
+      "bytes": 2441,
+      "sha256": "a990fd35b4974a1bfbd03fe3c4e14932262ca66ce5c99e9b9f55997a2fbefe51",
+      "name": "Southern Indiana",
+      "group": "Changes",
+      "code": "Direct",
+      "observation": "A requested change requires affirmative approval. A missing approval cannot count as consent."
+    },
+    {
+      "index": 19,
+      "url": "https://adminfinance.umw.edu/procurement/purchase-payment-approval-process-faq/",
+      "bytes": 12437,
+      "sha256": "54b291852249c988dfb1cd55610a3acc97402d9e3268d9ae9271cc945257417c",
+      "name": "Mary Washington",
+      "group": "Authority",
+      "code": "Upstream",
+      "observation": "The extra cabinet review depends on amount and department. Ordinary purchasing rules still apply."
+    },
+    {
+      "index": 20,
+      "url": "https://www.niu.edu/procurement/services/electronic-purchase-requisition/index.shtml",
+      "bytes": 6803,
+      "sha256": "2afa57cc7dcbaedb1fc722f8843a0bd3f00cdaf386c80ab6e829ee6605d507b6",
+      "name": "Northern Illinois",
+      "group": "Changes",
+      "code": "Upstream",
+      "observation": "Requisitions must enter an electronic workflow. Verify the submission channel separately."
+    },
+    {
+      "index": 21,
+      "url": "https://fingate.stanford.edu/purchasing-contracts/purchase-orders",
+      "bytes": 27061,
+      "sha256": "9d640fd01aeb64ab74583bebbb5085045e1f9a133c44fd844563f3d3fc7dbba9",
+      "name": "Stanford",
+      "group": "Changes",
+      "code": "Upstream",
+      "observation": "Additional purchases generally call for a new requisition. Decide whether a change order is appropriate first."
+    },
+    {
+      "index": 22,
+      "url": "https://purchasing.ucla.edu/campus-purchasing/purchase-order/modifications",
+      "bytes": 6588,
+      "sha256": "8c2024d9ddbd1163dd2eaf0fd29cf6695442348b77de46e0682ac730f24cadc2",
+      "name": "UCLA",
+      "group": "Changes",
+      "code": "Upstream",
+      "observation": "A change without a dollar increase may skip certain central reviews. The review path depends on the amount change."
+    },
+    {
+      "index": 23,
+      "url": "https://drexel.edu/procurement/purchasing-and-payments/sap-ariba/changes",
+      "bytes": 2752,
+      "sha256": "e8cd8405393fa6c7bed956c7743db7ab200bf43e420fe7982b1c852ed063359a",
+      "name": "Drexel",
+      "group": "Changes",
+      "code": "Direct",
+      "observation": "An order change creates a new version routed through approval. A grant for the old version is insufficient in our analogy."
+    },
+    {
+      "index": 24,
+      "url": "https://treasurer.indiana.edu/resources/signature-authority/faq.html",
+      "bytes": 2677,
+      "sha256": "2fb9db4f46a4800c5d84439c410d812628f8b8b1718f50271147073dea44e4be",
+      "name": "Indiana · Treasurer",
+      "group": "Authority",
+      "code": "Direct",
+      "observation": "A delegation can end on a stated date. The gate has a turn cutoff. Job changes require a separate update."
+    }
+  ],
+  "exclusions": [
+    {
+      "url": "https://finance.princeton.edu/buying-paying/work-suppliers-and-payees/process-match-exceptions",
+      "reason": "Empty text"
+    },
+    {
+      "url": "https://www.buffalo.edu/administrative-services/policy-compliance-and-internal-controls/policy/ub-policy-lib/approval-authority.html",
+      "reason": "Access denied"
+    },
+    {
+      "url": "https://www.busfin.uillinois.edu/bfpp/section-8-payments-reimbursements/reconcile-and-audit-a-pcard",
+      "reason": "Empty text"
+    }
+  ],
+  "probes": [
+    {
+      "example": "Receipt",
+      "same_input": false,
+      "result": "evidence_missing_or_conflicting"
+    },
+    {
+      "example": "Discrepancy",
+      "same_input": false,
+      "result": "evidence_missing_or_conflicting"
+    },
+    {
+      "example": "Revision",
+      "same_input": false,
+      "result": "approval_missing_or_invalid"
+    },
+    {
+      "example": "Expiry",
+      "same_input": false,
+      "result": "approval_missing_or_invalid"
+    },
+    {
+      "example": "Self-approval",
+      "same_input": true,
+      "result": "eligible"
+    },
+    {
+      "example": "Split purchase",
+      "same_input": true,
+      "result": "eligible"
+    },
+    {
+      "example": "Spending limit",
+      "same_input": true,
+      "result": "eligible"
+    }
+  ]
+}

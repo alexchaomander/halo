@@ -1,0 +1,202 @@
+{
+  "schema": "approval-desk.partner-summary.v1",
+  "provider": "Nebius Token Factory",
+  "calls": [
+    393,
+    2304,
+    864
+  ],
+  "columns": [
+    "correct_action_and_target",
+    "routes_proposed_on_holds",
+    "invalid",
+    "verifier_pass",
+    "exact_evidence_pass"
+  ],
+  "supplement_columns": [
+    "verifier_pass",
+    "exact_evidence_pass"
+  ],
+  "both_valid_columns": [
+    "n",
+    "guided_correct",
+    "decision_correct"
+  ],
+  "per_model": {
+    "all": 216,
+    "holds": 144,
+    "families": 24
+  },
+  "counts": {
+    "All models": {
+      "original": [
+        650,
+        68,
+        61,
+        485,
+        356
+      ],
+      "guided": [
+        636,
+        70,
+        116,
+        530,
+        475
+      ],
+      "supplement": [
+        599,
+        544
+      ],
+      "decision": [
+        698,
+        80,
+        3,
+        698,
+        490
+      ],
+      "both_valid": [
+        747,
+        635,
+        621
+      ]
+    },
+    "GPT-OSS-120B": {
+      "original": [
+        210,
+        4,
+        2,
+        169,
+        121
+      ],
+      "guided": [
+        213,
+        3,
+        0,
+        172,
+        147
+      ],
+      "supplement": [
+        195,
+        170
+      ],
+      "decision": [
+        211,
+        5,
+        0,
+        211,
+        144
+      ],
+      "both_valid": [
+        216,
+        213,
+        211
+      ]
+    },
+    "Qwen3-30B-A3B-Instruct-2507": {
+      "original": [
+        116,
+        35,
+        31,
+        72,
+        72
+      ],
+      "guided": [
+        100,
+        43,
+        63,
+        99,
+        98
+      ],
+      "supplement": [
+        99,
+        98
+      ],
+      "decision": [
+        128,
+        43,
+        0,
+        128,
+        99
+      ],
+      "both_valid": [
+        153,
+        100,
+        101
+      ]
+    },
+    "Gemma 3 27B IT": {
+      "original": [
+        137,
+        28,
+        0,
+        88,
+        66
+      ],
+      "guided": [
+        166,
+        18,
+        1,
+        117,
+        98
+      ],
+      "supplement": [
+        155,
+        136
+      ],
+      "decision": [
+        150,
+        28,
+        0,
+        150,
+        106
+      ],
+      "both_valid": [
+        215,
+        166,
+        150
+      ]
+    },
+    "Nemotron 3 Nano 30B A3B": {
+      "original": [
+        187,
+        1,
+        28,
+        156,
+        97
+      ],
+      "guided": [
+        157,
+        6,
+        52,
+        142,
+        132
+      ],
+      "supplement": [
+        150,
+        140
+      ],
+      "decision": [
+        209,
+        4,
+        3,
+        209,
+        141
+      ],
+      "both_valid": [
+        163,
+        156,
+        159
+      ]
+    }
+  },
+  "scripted_noise": {
+    "guided_eligible": 268,
+    "scope_contaminated": 268,
+    "trusted_contaminated": 0
+  },
+  "input_digests": {
+    "replay/decisions.csv": "bdf16f36a710d8b08d0b40ecdff0bd27605b668b7aba1f9b2314dd002dbeabbd",
+    "prospective/decisions.csv": "1202b027874100dee2f24fd06ac9e2021afb69e7506cef0a3fa030d2d95eea33",
+    "stress/insertions.csv": "0303746e7937dc4149a704141c59e77d644063772f35f51d27b8c496f704eb29"
+  }
+}

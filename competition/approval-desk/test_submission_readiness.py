@@ -11,7 +11,8 @@ from argparse import Namespace
 from collections import Counter
 from contextlib import redirect_stdout
 from pathlib import Path
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 import general_retention as retention
 import submission_run as entry
@@ -62,6 +63,24 @@ class SubmissionReadinessTest(unittest.TestCase):
         self.assets.write_text(json.dumps(self.registry))
         self.assertIn("full lowercase commit pins", self.command("submission_run.py", "eval", ok=False))
 
+    def test_rtx_plan_uses_registered_image_for_eval_only(self):
+        report = self.command("submission_run.py", "eval", "--hardware", entry.RTX_PRO_6000)
+        self.assertEqual(report["hardware"], entry.RTX_PRO_6000)
+        self.assertEqual(report["registered_image"], entry.BLACKWELL_EVAL_IMAGE)
+        self.assertFalse(report["input_registered"])
+        self.assertIn("invalid choice", self.command("submission_run.py", "train", "--hardware", entry.RTX_PRO_6000, ok=False))
+        cuda = Mock()
+        cuda.is_available.return_value = True
+        cuda.device_count.return_value = 1
+        cuda.get_device_name.return_value = "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+        cuda.get_device_capability.return_value = (12, 0)
+        cuda.mem_get_info.return_value = (80 * 2**30, 96 * 2**30)
+        with patch.dict(sys.modules, torch=SimpleNamespace(cuda=cuda)):
+            self.assertIn(entry.RTX_PRO_6000, entry.gpu_type(entry.RTX_PRO_6000))
+            cuda.mem_get_info.return_value = (79 * 2**30, 96 * 2**30)
+            with self.assertRaisesRegex(ValueError, "80 GiB"):
+                entry.gpu_type(entry.RTX_PRO_6000)
+
     def test_judge_commands_replay_both_fixture_arms(self):
         suite = load_suite(entry.DEV_SUITE)
         gold = {}
@@ -111,14 +130,14 @@ class SubmissionReadinessTest(unittest.TestCase):
             execute=True,
             scripted_traces=None,
             output_dir=output,
-            hardware="H200",
+            hardware=entry.RTX_PRO_6000,
         )
 
         def judge(*args, **kwargs):
             (output / "report.json").write_bytes(b"fixture report")
 
         with (
-            patch.object(entry, "gpu_type", return_value="NVIDIA H200"),
+            patch.object(entry, "gpu_type", return_value="NVIDIA RTX PRO 6000"),
             patch.object(entry, "data_bytes", return_value=b"fixture bytes") as fetch,
             patch.object(entry.subprocess, "run", side_effect=judge) as child,
         ):
@@ -135,7 +154,8 @@ class SubmissionReadinessTest(unittest.TestCase):
         self.assertEqual(command[command.index("--adapter-revision") + 1], "b" * 40)
         self.assertEqual(command[command.index("--seed") + 1], "43")
         receipt = json.loads((output / "eval-receipt.json").read_bytes())
-        self.assertEqual((receipt["device"], receipt["seed"]), ("NVIDIA H200", 43))
+        self.assertEqual((receipt["device"], receipt["seed"]), ("NVIDIA RTX PRO 6000", 43))
+        self.assertEqual(receipt["registered_image"], entry.BLACKWELL_EVAL_IMAGE)
         self.assertEqual(receipt["report_sha256"], hashlib.sha256(b"fixture report").hexdigest())
         self.assertGreaterEqual(receipt["elapsed_seconds"], receipt["judge_seconds"])
 

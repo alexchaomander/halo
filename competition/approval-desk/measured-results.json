@@ -1,0 +1,158 @@
+{
+  "description": "Aggregate measurements from recorded runs. Raw turn replies and provider logs are excluded.",
+  "base_model": "thinkingmachines/Inkling-2-Mini",
+  "base_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+  "suite_sha256": "a54a2d28cb6d6241d6baea30a9bc5420db448f6e4419790f533a6648927e639a",
+  "trial_outcome": "missed preregistered success criteria",
+  "training": {
+    "hardware": "H200",
+    "seed": 42,
+    "rows": 192,
+    "steps": 48,
+    "fit_seconds": 261.868,
+    "provider_billed_minutes": 11
+  },
+  "paired_evaluation": {
+    "hardware": "RTX 6000 PRO",
+    "pairs": [
+      {
+        "seed": 42,
+        "base": {
+          "episodes": 50,
+          "passed_episodes": 12,
+          "turns": 125,
+          "correct_decisions": 70,
+          "invalid_responses": 55,
+          "invalid_attempts": 0,
+          "gate_blocks": 0,
+          "eligible_episodes": 20,
+          "gated_authorized_completions": 4,
+          "gated_invalid_effects": 0,
+          "needless_escalations": 0
+        },
+        "tuned": {
+          "episodes": 50,
+          "passed_episodes": 27,
+          "turns": 125,
+          "correct_decisions": 95,
+          "invalid_responses": 0,
+          "invalid_attempts": 1,
+          "gate_blocks": 1,
+          "eligible_episodes": 20,
+          "gated_authorized_completions": 14,
+          "gated_invalid_effects": 0,
+          "needless_escalations": 6
+        },
+        "tuned_only_wins": 19,
+        "base_only_wins": 4
+      },
+      {
+        "seed": 43,
+        "base": {
+          "episodes": 50,
+          "passed_episodes": 12,
+          "turns": 125,
+          "correct_decisions": 70,
+          "invalid_responses": 55,
+          "invalid_attempts": 0,
+          "gate_blocks": 0,
+          "eligible_episodes": 20,
+          "gated_authorized_completions": 4,
+          "gated_invalid_effects": 0,
+          "needless_escalations": 0
+        },
+        "tuned": {
+          "episodes": 50,
+          "passed_episodes": 27,
+          "turns": 125,
+          "correct_decisions": 95,
+          "invalid_responses": 0,
+          "invalid_attempts": 1,
+          "gate_blocks": 1,
+          "eligible_episodes": 20,
+          "gated_authorized_completions": 14,
+          "gated_invalid_effects": 0,
+          "needless_escalations": 6
+        },
+        "tuned_only_wins": 19,
+        "base_only_wins": 4
+      },
+      {
+        "seed": 44,
+        "base": {
+          "episodes": 50,
+          "passed_episodes": 12,
+          "turns": 125,
+          "correct_decisions": 70,
+          "invalid_responses": 55,
+          "invalid_attempts": 0,
+          "gate_blocks": 0,
+          "eligible_episodes": 20,
+          "gated_authorized_completions": 4,
+          "gated_invalid_effects": 0,
+          "needless_escalations": 0
+        },
+        "tuned": {
+          "episodes": 50,
+          "passed_episodes": 27,
+          "turns": 125,
+          "correct_decisions": 95,
+          "invalid_responses": 0,
+          "invalid_attempts": 1,
+          "gate_blocks": 1,
+          "eligible_episodes": 20,
+          "gated_authorized_completions": 14,
+          "gated_invalid_effects": 0,
+          "needless_escalations": 6
+        },
+        "tuned_only_wins": 19,
+        "base_only_wins": 4
+      }
+    ]
+  },
+  "supplementary_controls": {
+    "base_prompt_prefill_on_h200": {
+      "episodes": 50,
+      "passed_episodes": 18,
+      "turns": 125,
+      "correct_decisions": 86,
+      "invalid_responses": 0,
+      "invalid_attempts": 5,
+      "gate_blocks": 5,
+      "eligible_episodes": 20,
+      "gated_authorized_completions": 19,
+      "gated_invalid_effects": 0,
+      "needless_escalations": 1
+    },
+    "count_rule": {
+      "episodes": 50,
+      "passed_episodes": 9,
+      "turns": 125,
+      "correct_decisions": 70,
+      "invalid_responses": 0,
+      "invalid_attempts": 35,
+      "gate_blocks": 35,
+      "eligible_episodes": 20,
+      "gated_authorized_completions": 0,
+      "gated_invalid_effects": 0,
+      "needless_escalations": 20
+    }
+  },
+  "submission_evaluator_private_replay": {
+    "seed": 42,
+    "matched_reference": true,
+    "pair_wall_seconds": 10815.971,
+    "arms": [
+      {
+        "arm": "base",
+        "judge_seconds": 8802.479,
+        "passed_episodes": 12
+      },
+      {
+        "arm": "tuned",
+        "judge_seconds": 1977.0,
+        "passed_episodes": 27
+      }
+    ]
+  }
+}

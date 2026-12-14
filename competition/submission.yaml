@@ -143,12 +143,12 @@ finetune:
   generated_with: []
   eval_command: PYTHONPATH=. python competition/route_order/score.py --model alexchaomander/halo-route-order-ministral-8b --data alexchaomander/halo-route-order-data --seed 2101 --out $(mktemp -d)/score.json
   eval_data: alexchaomander/halo-route-order-data
-  post: ''
+  post: "https://x.com/alexchaomander/status/2132347103213166799"
 partner:
   used: White Circle evaluated 82,944 single-turn action proposals with two policies each. We used the 165,888 verdicts as offline GRPO rewards. The study compares a single verdict, the mean and a margin rule, and lets readers inspect the original scores.
   url: "https://huggingface.co/spaces/alexchaomander/halo-route-order"
   video: ''
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
 - Larson et al. (2019), CLINC150, CC BY 3.0, https://github.com/clinc/oos-eval/tree/828f8093932c8fe6ca7936c3d2e52903b1c523de

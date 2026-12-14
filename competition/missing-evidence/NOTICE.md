@@ -1,0 +1,3 @@
+# Attribution
+
+Prepared for the White Circle Halo Competition. Separable study code and configuration are offered under Apache License 2.0. See APACHE-2.0.txt at the root of Halo. Halo itself is governed by its own LICENSE. No modification of its trainer is necessary. The LoRA adapter modifies Qwen/Qwen3-4B-Instruct-2507, copyright the Qwen contributors, licensed under Apache-2.0, at revision cdbee75f17c01a7cc42f958dc650907174af0554. Evaluation uses Transformers, PEFT and PyTorch bundled with the official Halo image. Synthetic data was generated specifically for this project. The supplied adapter is a modification for experimental missing-information classification. Do not use it for autonomous actions.
